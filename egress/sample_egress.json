@@ -1,0 +1,13 @@
+{
+  "_comment": "SIMULATED egress design document, hand-written to demo the auditor. Not an export from OCI.",
+  "service_traffic": ["objectstorage", "ocir"],
+  "route_rules": [
+    {"destination": "all-services-in-oracle-services-network",
+     "destination_type": "SERVICE_CIDR_BLOCK",
+     "network_entity": "service-gateway"},
+    {"destination": "10.0.0.0/16", "destination_type": "CIDR_BLOCK", "network_entity": "drg"}
+  ],
+  "egress_rules": [
+    {"destination": "10.0.0.0/16", "protocol": "6", "port_min": 443, "port_max": 443}
+  ]
+}
